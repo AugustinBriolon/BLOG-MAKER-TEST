@@ -1,4 +1,5 @@
 import {Plus} from 'lucide-react'
+import Link from 'next/link'
 import type {PortableTextBlock} from 'next-sanity'
 import PortableText from '@/app/components/PortableText'
 import {
@@ -196,18 +197,18 @@ export default function ArticleBody(post: ArticleBodyProps) {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
+            <Link
               href="/contact"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-5 font-mono text-xs font-bold uppercase tracking-wider text-black hover:bg-zinc-200 transition-colors"
             >
               Réserver un essai
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#showroom-3d"
               className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-black px-4 font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition-colors"
             >
               Studio 3D
-            </a>
+            </Link>
           </div>
         </section>
       )}
