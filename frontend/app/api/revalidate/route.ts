@@ -1,5 +1,5 @@
 import {revalidatePath} from 'next/cache'
-import {type NextRequest, NextResponse} from 'next/server'
+import {after, type NextRequest, NextResponse} from 'next/server'
 import {parseBody} from 'next-sanity/webhook'
 
 interface WebhookPayload {
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
       revalidatedPaths.push(`/blog/${slug}`, `/posts/${slug}`)
     }
 
-    void pingIndexNow(revalidatedPaths)
+    after(() => pingIndexNow(revalidatedPaths))
 
     return NextResponse.json({
       revalidated: true,
@@ -134,7 +134,7 @@ export async function GET(req: NextRequest) {
     paths.push(`/blog/${slug}`, `/posts/${slug}`)
   }
 
-  void pingIndexNow(paths)
+  after(() => pingIndexNow(paths))
 
   return NextResponse.json({
     revalidated: true,

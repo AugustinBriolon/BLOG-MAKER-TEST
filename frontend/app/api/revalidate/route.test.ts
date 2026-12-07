@@ -1,9 +1,14 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest'
-import {NextRequest} from 'next/server'
+import {after, NextRequest} from 'next/server'
 import {GET, POST} from './route'
 
 vi.mock('next/cache', () => ({
   revalidatePath: vi.fn(),
+}))
+
+vi.mock('next/server', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('next/server')>()),
+  after: vi.fn(),
 }))
 
 vi.mock('next-sanity/webhook', () => ({
@@ -92,5 +97,14 @@ describe('ISR Revalidation Route', () => {
     expect(json.revalidated).toBe(true)
     expect(json.slug).toBe('mon-nouvel-article')
     expect(revalidatePath).toHaveBeenCalledWith('/blog/mon-nouvel-article')
+  })
+
+  it('schedules the IndexNow ping after the response instead of fire-and-forget', async () => {
+    process.env.SANITY_REVALIDATE_SECRET = 'secret123'
+    const req = new NextRequest('http://localhost:3000/api/revalidate?secret=secret123&slug=a')
+    await GET(req)
+
+    expect(after).toHaveBeenCalledTimes(1)
+    expect(after).toHaveBeenCalledWith(expect.any(Function))
   })
 })
