@@ -185,7 +185,7 @@ export default function HeroXsr() {
                 </div>
 
                 <div className="rounded-lg border border-white/[0.06] bg-black p-3 space-y-0.5">
-                  <div className="text-[10px] text-zinc-500">MASSE À SEC</div>
+                  <div className="text-[10px] text-zinc-500">POIDS TOUS PLEINS FAITS</div>
                   <div className="text-sm font-bold text-white">193 kg</div>
                   <div className="text-[10px] text-zinc-400">Plein effectué</div>
                 </div>
